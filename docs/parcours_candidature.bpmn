@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs" targetNamespace="http://bpmn.io/schema/bpmn">
+<bpmn:process id="candidature" isExecutable="false">
+<bpmn:startEvent id="debut" name="Offre repérée"><bpmn:outgoing>f0</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="ajouter" name="Ajouter au suivi (À envoyer)"><bpmn:incoming>f0</bpmn:incoming><bpmn:outgoing>f1</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="cv" name="Adapter le CV"><bpmn:incoming>f1</bpmn:incoming><bpmn:outgoing>f2</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="envoyer" name="Envoyer la candidature (Envoyée)"><bpmn:incoming>f2</bpmn:incoming><bpmn:outgoing>f3</bpmn:outgoing></bpmn:userTask>
+<bpmn:task id="attendre" name="Attendre la réponse"><bpmn:incoming>f3</bpmn:incoming><bpmn:incoming>f7</bpmn:incoming><bpmn:outgoing>f4</bpmn:outgoing></bpmn:task>
+<bpmn:exclusiveGateway id="reponse" name="Réponse ?"><bpmn:incoming>f4</bpmn:incoming><bpmn:outgoing>f5</bpmn:outgoing><bpmn:outgoing>f6</bpmn:outgoing><bpmn:outgoing>f8</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="relancer" name="Relancer l'entreprise"><bpmn:incoming>f6</bpmn:incoming><bpmn:outgoing>f7</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="entretien" name="Passer l'entretien (Entretien passé)"><bpmn:incoming>f5</bpmn:incoming><bpmn:outgoing>f9</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="decision" name="Décision ?"><bpmn:incoming>f9</bpmn:incoming><bpmn:outgoing>f10</bpmn:outgoing><bpmn:outgoing>f11</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:endEvent id="offre" name="Offre"><bpmn:incoming>f10</bpmn:incoming></bpmn:endEvent>
+<bpmn:endEvent id="refus" name="Refusée"><bpmn:incoming>f8</bpmn:incoming><bpmn:incoming>f11</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="f0" name="" sourceRef="debut" targetRef="ajouter"/>
+<bpmn:sequenceFlow id="f1" name="" sourceRef="ajouter" targetRef="cv"/>
+<bpmn:sequenceFlow id="f2" name="" sourceRef="cv" targetRef="envoyer"/>
+<bpmn:sequenceFlow id="f3" name="" sourceRef="envoyer" targetRef="attendre"/>
+<bpmn:sequenceFlow id="f4" name="" sourceRef="attendre" targetRef="reponse"/>
+<bpmn:sequenceFlow id="f5" name="Convocation" sourceRef="reponse" targetRef="entretien"/>
+<bpmn:sequenceFlow id="f6" name="Aucune" sourceRef="reponse" targetRef="relancer"/>
+<bpmn:sequenceFlow id="f7" name="" sourceRef="relancer" targetRef="attendre"/>
+<bpmn:sequenceFlow id="f8" name="Refus" sourceRef="reponse" targetRef="refus"/>
+<bpmn:sequenceFlow id="f9" name="" sourceRef="entretien" targetRef="decision"/>
+<bpmn:sequenceFlow id="f10" name="Acceptée" sourceRef="decision" targetRef="offre"/>
+<bpmn:sequenceFlow id="f11" name="Refus" sourceRef="decision" targetRef="refus"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="diagramme"><bpmndi:BPMNPlane id="plan" bpmnElement="candidature">
+<bpmndi:BPMNShape id="s_debut" bpmnElement="debut"><dc:Bounds x="100" y="182" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_ajouter" bpmnElement="ajouter"><dc:Bounds x="190" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_cv" bpmnElement="cv"><dc:Bounds x="360" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_envoyer" bpmnElement="envoyer"><dc:Bounds x="530" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_attendre" bpmnElement="attendre"><dc:Bounds x="700" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_reponse" bpmnElement="reponse"><dc:Bounds x="875" y="175" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_relancer" bpmnElement="relancer"><dc:Bounds x="700" y="300" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_entretien" bpmnElement="entretien"><dc:Bounds x="990" y="160" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_decision" bpmnElement="decision"><dc:Bounds x="1165" y="175" width="50" height="50"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_offre" bpmnElement="offre"><dc:Bounds x="1290" y="182" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="s_refus" bpmnElement="refus"><dc:Bounds x="1032" y="62" width="36" height="36"/></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="e0" bpmnElement="f0"><di:waypoint x="136" y="200"/><di:waypoint x="190" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e1" bpmnElement="f1"><di:waypoint x="310" y="200"/><di:waypoint x="360" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e2" bpmnElement="f2"><di:waypoint x="480" y="200"/><di:waypoint x="530" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e3" bpmnElement="f3"><di:waypoint x="650" y="200"/><di:waypoint x="700" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e4" bpmnElement="f4"><di:waypoint x="820" y="200"/><di:waypoint x="875" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e5" bpmnElement="f5"><di:waypoint x="925" y="200"/><di:waypoint x="990" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e6" bpmnElement="f6"><di:waypoint x="900" y="225"/><di:waypoint x="900" y="340"/><di:waypoint x="820" y="340"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e7" bpmnElement="f7"><di:waypoint x="760" y="300"/><di:waypoint x="760" y="240"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e8" bpmnElement="f8"><di:waypoint x="900" y="175"/><di:waypoint x="900" y="80"/><di:waypoint x="1032" y="80"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e9" bpmnElement="f9"><di:waypoint x="1110" y="200"/><di:waypoint x="1165" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e10" bpmnElement="f10"><di:waypoint x="1215" y="200"/><di:waypoint x="1290" y="200"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="e11" bpmnElement="f11"><di:waypoint x="1190" y="175"/><di:waypoint x="1190" y="80"/><di:waypoint x="1068" y="80"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>
