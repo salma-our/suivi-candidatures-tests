@@ -28,8 +28,11 @@ def selectionner(page: Page, colonne: int, ligne: int):
     """Clique sur la première colonne de la ligne, puis se déplace avec les flèches."""
     tableau = page.get_by_test_id("stDataFrame")
     tableau.click(position={"x": 80, "y": HAUTEUR_LIGNE * (ligne + 1) + HAUTEUR_LIGNE // 2})
-    for _ in range(colonne):
+    # on attend chaque sélection : sur une machine lente, les touches partiraient trop tôt
+    expect(cellule(page, 0, ligne)).to_have_attribute("aria-selected", "true")
+    for suivante in range(1, colonne + 1):
         page.keyboard.press("ArrowRight")
+        expect(cellule(page, suivante, ligne)).to_have_attribute("aria-selected", "true")
 
 
 def choisir_statut(page: Page, ligne: int, statut: str):
