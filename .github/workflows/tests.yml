@@ -10,7 +10,17 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - run: pytest --html=rapport.html --self-contained-html
+      - name: Tests
+        shell: bash
+        run: pytest --html=rapport.html --self-contained-html 2>&1 | tee sortie.txt
+      - name: Résumé des erreurs
+        if: failure()
+        run: |
+          python - <<'FIN'
+          lignes = open("sortie.txt", encoding="utf-8").read().splitlines()
+          utiles = [l for l in lignes if l.startswith(("E ", "FAILED", "tests/")) or "passed" in l]
+          print("::error::" + "%0A".join(utiles[:80]).replace("\r", ""))
+          FIN
       - uses: actions/upload-artifact@v4
         if: always()
         with:
